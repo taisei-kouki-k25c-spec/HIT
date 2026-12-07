@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="10"><title>ゲームルーム</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><main class="container">
+<h1>HIT &amp; BLOW</h1><p class="room">部屋番号：<strong th:text="${room.id}"></strong></p>
+<p class="notice" th:text="${room.message}"></p><p class="error" th:if="${error}" th:text="${error}"></p>
+<section class="card"><h2>プレイヤー</h2><p>あなた：<strong th:text="${me.name}"></strong></p><p>相手：<strong th:text="${opponent == null ? '参加待ち' : opponent.name}"></strong></p></section>
+<section class="card" th:if="${me.secret == null}"><h2>秘密の数字を設定</h2><p>相手に見られない3桁の数字を決めてください。同じ数字は使えません。</p><form action="/secret" method="post"><label>秘密の数字<input name="secret" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="例：123" required></label><button>設定する</button></form></section>
+<section class="card" th:if="${me.secret != null}"><h2>予想する</h2><p>あなたの秘密の数字は設定済みです。</p><form action="/guess" method="post"><label>予想する3桁<input name="guess" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="例：456" required th:disabled="${room.finished or opponent == null or opponent.secret == null}"></label><button th:disabled="${room.finished or opponent == null or opponent.secret == null}">判定する</button></form></section>
+<section class="card"><h2>あなたの予想履歴</h2><p>挑戦回数：<strong th:text="${me.attempts}"></strong>回</p><ol><li th:each="item : ${me.history}" th:text="${item}"></li></ol><p th:if="${#lists.isEmpty(me.history)}">まだ予想していません。</p></section>
+<form action="/refresh" method="post"><button class="secondary">画面を更新</button></form><p class="small">この画面は10秒ごとに自動更新されます。</p><a href="/">トップへ戻る</a>
+</main></body></html>

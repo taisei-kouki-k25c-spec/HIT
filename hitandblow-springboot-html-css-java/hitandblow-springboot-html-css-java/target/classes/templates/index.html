@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>オンライン HIT & BLOW</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body><main class="container">
+<h1>HIT &amp; BLOW</h1><p class="lead">2人で相手の秘密の3桁を当てよう！</p>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+<section class="card"><h2>部屋を作る</h2><form action="/create" method="post"><label>名前<input name="name" maxlength="12" required></label><button>部屋を作成</button></form></section>
+<section class="card"><h2>部屋に参加する</h2><form action="/join" method="post"><label>名前<input name="name" maxlength="12" required></label><label>部屋番号<input name="roomId" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><button>参加する</button></form></section>
+</main></body></html>
